@@ -1,0 +1,448 @@
+@font-face {
+  font-family: "P22Typewriter";
+  src: url("fonts/P22Typewriter-Regular.ttf") format("truetype");
+  font-weight: normal;
+  font-style: normal;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #0040ff; /* 纯蓝背景 */
+  font-family: "P22Typewriter", Courier, "Courier New", monospace;
+}
+
+.sky {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.name-orbit {
+  position: absolute;
+  animation-name: drift;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+  animation-direction: alternate;
+  animation-duration: var(--duration, 12s);
+  animation-delay: var(--delay, 0s);
+  transform: translate3d(0, 0, 0);
+  will-change: transform;
+  pointer-events: auto;
+}
+
+.name-label {
+  display: inline-block;
+  color: #ffffff;
+  opacity: 0.85;
+  font-weight: 400;
+  font-size: clamp(0.8rem, 1.1vw + 0.4rem, 1.5rem);
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  transition:
+    transform 0.35s ease,
+    text-shadow 0.35s ease,
+    opacity 0.35s ease;
+  text-shadow: 0 0 6px rgba(255, 255, 255, 0.25);
+  white-space: nowrap;
+}
+
+.name-label:hover {
+  opacity: 1;
+  text-shadow:
+    0 0 6px rgba(255, 255, 255, 0.6),
+    0 0 14px rgba(255, 255, 255, 0.45);
+}
+
+.name-label.active {
+  transform: scale(1.9);
+  opacity: 1;
+  text-shadow:
+    0 0 10px #ffffff,
+    0 0 24px #ffffff,
+    0 0 40px #ffffff;
+}
+
+@keyframes drift {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(var(--dx, 8vw), var(--dy, -6vh), 0);
+  }
+}
+.site-description {
+  position: absolute;
+  top: 20px;
+  right: 24px;
+  width: 300px;
+  text-align: right;
+
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 0.9rem;
+  line-height: 1.4;
+  font-family: "P22Typewriter", Courier, monospace;
+  letter-spacing: 0.02em;
+
+  opacity: 0.85;
+  pointer-events: none; /* 不挡住右边飘过来的名字 */
+  
+  text-shadow:
+    0 0 6px rgba(255, 255, 255, 0.15),
+    0 0 12px rgba(255, 255, 255, 0.1);
+}
+
+.safe-zone {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 620px;   /* 说明文字区域宽度 + padding */
+  height: 260px;  /* 可调整：越大越不容易被字靠近 */
+  pointer-events: none; /* 不挡点击 */
+  z-index: 1; /* 浮在名字上面，但透明 */
+}
+.site-instruction {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  max-width: 580px;
+
+  text-align: center;
+  color: rgba(255, 255, 255, 0.95);
+
+  font-family: "Helvetica Neue", Arial, system-ui, sans-serif;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  letter-spacing: 0.04em;
+
+  padding: 24px 28px;
+  border-radius: 12px;
+
+  /* ★★ 淡蓝色显眼框 ★★ */
+  background: rgba(160, 200, 255, 0.20); /* very light transparent blue */
+  border: 1.4px solid rgba(200, 220, 255, 0.45);
+  box-shadow:
+    0 0 12px rgba(180, 210, 255, 0.25),
+    0 0 32px rgba(160, 200, 255, 0.15);
+
+  pointer-events: none;
+  white-space: normal;
+  word-break: normal;
+  text-wrap: balance;
+}
+/* --- Cursor dot (following the mouse) --- */
+.cursor-dot {
+  width: 10px;
+  height: 10px;
+  background: #8AC7FF; /* light blue */
+  border-radius: 50%;
+  position: fixed;
+  pointer-events: none;
+  z-index: 9999;
+  transform: translate(-50%, -50%);
+  transition: transform 0.1s ease-out;
+  mix-blend-mode: multiply;
+}
+
+/* --- Click ripple ring --- */
+.click-ring {
+  position: fixed;
+  width: 20px;
+  height: 20px;
+  border: 2px solid #8AC7FF;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9998;
+  transform: translate(-50%, -50%) scale(0);
+  opacity: 0;
+  transition: transform 0.4s ease-out, opacity 0.4s ease-out;
+  mix-blend-mode: multiply;
+}
+
+/* Show animation class */
+.click-ring.active {
+  transform: translate(-50%, -50%) scale(2.5);
+  opacity: 1;
+}
+/* ----------------------- */
+/*  BLUE SCREEN STYLE      */
+/* ----------------------- */
+
+.bluescreen {
+  position: fixed;
+  inset: 0;
+  background: #0a1aff; /* pure blue */
+  color: #ffffff;       /* yellow-ish warning */
+  font-family: "Special Elite", monospace;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  z-index: 9999;
+  overflow: hidden;
+}
+
+.bluescreen-content {
+  max-width: 600px;
+  padding: 1rem 2rem;
+  animation: glitchText 1.8s infinite;
+}
+
+.error-title {
+  font-size: 2rem;
+  margin-bottom: 1rem;
+  text-shadow: 2px 0 #fff;
+}
+
+.error-desc {
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+
+.debug-button {
+  margin-top: 2rem;
+  padding: 0.8rem 1.6rem;
+
+  /* 外观：圆角、半透明、像你第二页一样 */
+  background: rgba(180, 210, 255, 0.18);
+  border: 1px solid rgba(200, 230, 255, 0.45);
+  border-radius: 40px;
+
+  /* 字体——继续 typewriter */
+  font-family: "Special Elite", monospace;
+  font-size: 0.9rem;
+  letter-spacing: 0.14em;
+  color: #fff;
+
+  /* 光晕 */
+  box-shadow:
+    0 0 12px rgba(255,255,255,0.25),
+    inset 0 0 12px rgba(255,255,255,0.12);
+
+  cursor: pointer;
+  display: inline-block;
+  user-select: none;
+
+  /* 柔和闪烁 */
+  animation: softPulse 2s infinite ease-in-out;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.debug-button:hover {
+  transform: scale(1.04);
+  box-shadow:
+    0 0 18px rgba(255,255,255,0.35),
+    inset 0 0 14px rgba(255,255,255,0.25);
+}
+
+@keyframes softPulse {
+  0% { opacity: 0.85; }
+  50% { opacity: 1; }
+  100% { opacity: 0.85; }
+}
+
+/* glitch animation */
+@keyframes glitchText {
+  0%, 10% {
+    transform: translate(0);
+  }
+  11% {
+    transform: translate(-3px, -2px);
+  }
+  12% {
+    transform: translate(2px, 2px);
+  }
+  13% {
+    transform: translate(0);
+  }
+}
+
+/* flicker */
+@keyframes flickerBtn {
+  0%, 10%, 20% { opacity: 1; }
+  12%, 22%     { opacity: 0.4; }
+  30%          { opacity: 1; }
+  32%          { opacity: 0.2; }
+  40%          { opacity: 1; }
+}
+
+/* scanlines overlay */
+.scanlines {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(255,255,255,0.03) 0px,
+    rgba(255,255,255,0.03) 1px,
+    transparent 2px,
+    transparent 4px
+  );
+  mix-blend-mode: overlay;
+  animation: scanMove 6s linear infinite;
+}
+
+@keyframes scanMove {
+  0% { transform: translateY(-100%); }
+  100% { transform: translateY(100%); }
+}
+
+/* hidden index screen initially */
+#indexScreen {
+  display: none;
+}
+/* 代码输入 UI */
+
+.code-prompt {
+  margin-top: 2rem;
+  text-align: left;
+  color: #ffffff;
+}
+
+.code-line {
+  font-size: 0.8rem;
+  margin-bottom: 0.75rem;
+}
+
+.code-snippet {
+  display: inline-block;
+  padding: 0.2rem 0.4rem;
+  border-radius: 4px;
+  background: rgba(0, 0, 0, 0.25);
+  color: #ffffff;
+}
+
+.code-input-row {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.prompt-label {
+  font-size: 0.9rem;
+  color: #ffffff;
+}
+
+.code-input {
+  flex: 1;
+  background: rgba(255, 255, 255, 0.35);
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  color: #ffffff;
+  padding: 0.45rem 0.6rem;
+  font-family: "Special Elite", monospace; /* 你刚刚要的 typewriter */
+  font-size: 0.85rem;
+  outline: none;
+}
+
+.code-input::placeholder {
+  color: rgba(255, 255, 255, 0.4);
+}
+
+.code-hint {
+  font-size: 0.75rem;
+  opacity: 0.85;
+}
+
+.code-error {
+  margin-top: 0.35rem;
+  font-size: 0.75rem;
+  color: #ff8a80;
+  display: none; /* 默认隐藏，输错才显示 */
+}
+/* 顶部 bar：左 back / 右 ? */
+.index-screen {
+  position: fixed;
+  inset: 0;
+  /* 你原来这页的背景样式继续用，如果已有就不用再写 */
+}
+
+.index-top-bar {
+  position: absolute;
+  top: 1.2rem;
+  left: 1.5rem;
+  right: 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  z-index: 20;
+}
+
+/* 左上 BACK 按钮 */
+.back-button {
+  padding: 0.35rem 0.9rem;
+  border-radius: 999px;
+  border: 1px solid rgba(255,255,255,0.45);
+  background: rgba(15, 25, 50, 0.35);
+  color: #e7f5ff;
+  font-size: 0.75rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  cursor: pointer;
+  backdrop-filter: blur(10px);
+}
+
+/* 右上 ? 按钮 — 白色半透明小圆 */
+.info-button {
+  width: 32px;
+  height: 32px;
+  border-radius: 999px;
+  border: 1px solid rgba(255,255,255,0.65);
+  background: rgba(255,255,255,0.08);
+  color: #ffffff;
+  font-size: 1rem;
+  cursor: pointer;
+  backdrop-filter: blur(12px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* 说明浮窗：靠右上角的小框，不占中间 */
+.site-instruction-panel {
+  position: absolute;
+  right: 1.5rem;
+  top: 3.8rem;
+  max-width: 320px;
+  padding: 0.85rem 1rem;
+  border-radius: 18px;
+  background: rgba(10, 22, 50, 0.65);
+  border: 1px solid rgba(184, 220, 255, 0.6);
+  backdrop-filter: blur(14px);
+  color: #e7f5ff;
+  font-size: 0.78rem;
+  line-height: 1.6;
+  z-index: 15;
+  display: none; /* 默认隐藏，点 ? 才显示 */
+}
+
+/* 内部文字样式（你愿意也可以保持和原来一样） */
+.site-instruction {
+  margin: 0;
+}
+/* 覆盖前面那种“居中大卡片”的样式，让它在右上角小panel里当正常文字 */
+.index-screen .site-instruction {
+  position: static;
+  top: auto;
+  left: auto;
+  transform: none;
+  max-width: 100%;
+
+  text-align: left;
+  margin: 0;
+
+  /* 用你想要的字体，这里我沿用你 body 的 typewriter 也可以 */
+  font-family: "P22Typewriter", Courier, monospace;
+  font-size: 0.8rem;
+  line-height: 1.5;
+  letter-spacing: 0.04em;
+
+  padding: 0;              /* 让内边距由 .site-instruction-panel 控制 */
+  background: none;        /* 去掉原来的大蓝框背景 */
+  border: none;            /* 去掉边框 */
+  box-shadow: none;        /* 去掉阴影 */
+  pointer-events: auto;    /* 可以正常选中文字 */
+}

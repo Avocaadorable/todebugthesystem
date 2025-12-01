@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Women Who Built The System</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <div class="bluescreen" id="blueScreen">
+    <div class="bluescreen-content">
+      <h1 class="error-title">SYSTEM FAILURE</h1>
+      <p class="error-desc">
+        A critical archival index error has occurred.<br>
+        Memory blocks for <span style="color:#fff;">WOMEN_ARCHIVE</span> are corrupted or missing.<br><br>
+        DEBUGGING IS REQUIRED TO RESTORE VISIBILITY.
+      </p>
+  
+      <!-- 新的代码输入区域 -->
+      <div class="code-prompt">
+        <div class="code-line">
+          REQUIRED INPUT:
+          <span class="code-snippet">&lt;h1&gt;debug the system&lt;/h1&gt;</span>
+        </div>
+  
+        <div class="code-input-row">
+          <span class="prompt-label">&gt;</span>
+          <input
+            id="debugInput"
+            class="code-input"
+            type="text"
+            spellcheck="false"
+            autocomplete="off"
+            autocapitalize="off"
+            placeholder="type the line of code here"
+          />
+        </div>
+  
+        <div class="code-hint">Type the line exactly and press Enter.</div>
+        <div class="code-error" id="codeError">SYNTAX ERROR: input does not match required pattern.</div>
+      </div>
+    </div>
+  
+    <div class="scanlines"></div>
+  </div>
+  
+  <div class="index-screen" id="indexScreen">
+    <!-- 顶部：左 back / 右 ? -->
+    <div class="index-top-bar">
+      <button class="back-button" id="backButton">← BACK</button>
+      <button class="info-button" id="infoButton">?</button>
+    </div>
+  
+    <div class="safe-zone"></div>
+  
+    <!-- 说明：默认隐藏的小浮窗 -->
+    <div class="site-instruction-panel" id="infoPanel">
+      <div class="site-instruction">
+        <strong>To debug the system, we must first see it.</strong><br><br>
+        This site is an index of women whose names were altered, erased,
+        <span style="white-space: nowrap;">or never written.</span><br>
+        Tap a name to bring her forward.<br>
+        Each touch makes her larger, brighter, harder to delete —<br>
+        until the record opens and her story leaves this screen.
+
+      </div>
+    </div>
+  
+    <div class="sky" id="sky"></div>
+  
+    <div class="cursor-dot"></div>
+    <div class="click-ring"></div>
+  </div>
+  
+  <link href="https://fonts.googleapis.com/css2?family=Special+Elite&display=swap" rel="stylesheet">
+  <script src="script.js"></script>
+  <script src="cursor.js"></script>
+</body>
